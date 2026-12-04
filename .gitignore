@@ -1,0 +1,12 @@
+# Dependências
+node_modules/
+
+# Segredos e configurações locais
+.env
+.env.*
+!.env.example
+
+# Saídas de build e ferramentas
+dist/
+coverage/
+.turbo/

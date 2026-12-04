@@ -1,0 +1,12 @@
+{
+  "name": "financas-pessoais",
+  "private": true,
+  "packageManager": "pnpm@11.25.0",
+  "engines": {
+    "node": ">=22"
+  },
+  "scripts": {
+    "dev:web": "pnpm --filter @financas-pessoais/web dev",
+    "dev:api": "pnpm --filter @financas-pessoais/api dev"
+  }
+}
