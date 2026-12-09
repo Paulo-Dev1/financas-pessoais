@@ -1,0 +1,2 @@
+CREATE TYPE "public"."category_type" AS ENUM('income', 'expense');--> statement-breakpoint
+ALTER TABLE "categories" ALTER COLUMN "type" SET DATA TYPE "public"."category_type" USING "type"::"public"."category_type";
