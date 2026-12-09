@@ -6,6 +6,7 @@
 - O repositório usa pnpm workspaces. Adicione cada dependência ao pacote que a utiliza.
 - Mantenha regras de negócio importantes na API; validações da interface são apenas uma ajuda para quem usa o app.
 - Valores monetários: o frontend exibe reais, mas envia centavos inteiros; a API valida e o banco armazena centavos, nunca valores float.
+- Autenticação: usuários entram com e-mail e senha; senhas ficam apenas como hash e rotas privadas passam pelo middleware da API.
 - Use Docker Compose para executar o PostgreSQL e a API localmente. Não versione o arquivo `.env` nem credenciais reais.
 - Prefira soluções pequenas e evite abstrações de DDD antes de existir uma necessidade concreta.
 - Escreva comentários explicativos em português no código novo, esclarecendo o propósito de funções, decisões técnicas e regras de negócio para facilitar o aprendizado e a manutenção.

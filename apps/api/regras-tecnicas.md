@@ -15,6 +15,11 @@
 ## Organização e responsabilidades
 
 - A API é responsável por autenticação, autorização, validação e aplicação das regras de negócio.
+- O login usa e-mail e senha; a senha deve ser armazenada somente como hash seguro.
+- Rotas privadas devem passar por um middleware de autenticação que identifica o usuário antes do handler.
+- O middleware deve rejeitar requisições sem sessão válida e disponibilizar o usuário autenticado ao restante da requisição.
+- Consultas e alterações de dados devem filtrar pelo usuário autenticado, além de validar a entrada.
+- Login e logout são responsabilidades da API; o frontend não acessa o banco diretamente.
 - Organizar o código por domínio ou funcionalidade, mantendo regras de negócio fora dos handlers HTTP quando isso melhorar a clareza.
 - Começar com uma estrutura pequena; adotar padrões adicionais de DDD apenas quando resolverem um problema real.
 - A API é a única parte da aplicação que acessa o PostgreSQL.

@@ -12,6 +12,14 @@ Ajudar pessoas a registrar e entender o dinheiro que entra e sai, sem conectar �
 - Não calcular juros, recomendar investimentos ou oferecer funcionalidades financeiras avançadas.
 - Cada usuário só pode acessar os próprios dados.
 
+## Usuários e login
+
+- Cada conta possui um e-mail único e uma senha.
+- O usuário precisa estar autenticado para acessar receitas, despesas, categorias e demais dados pessoais.
+- O usuário pode entrar e sair da conta.
+- O sistema deve informar credenciais inválidas sem revelar se o e-mail existe.
+- Senhas nunca são armazenadas ou exibidas em texto aberto.
+
 ## Movimentações
 
 - Uma movimentação é uma entrada ou uma despesa.
@@ -40,6 +48,7 @@ Ajudar pessoas a registrar e entender o dinheiro que entra e sai, sem conectar �
 - O produto não solicita credenciais bancárias nem se conecta a instituições financeiras.
 - Toda leitura ou alteração de dados deve verificar a identidade e a autorização do usuário.
 - Senhas e segredos não devem ser armazenados em texto aberto nem enviados ao repositório.
+- Dados de um usuário nunca podem aparecer nas consultas de outro usuário.
 
 ## Fora do escopo inicial
 
