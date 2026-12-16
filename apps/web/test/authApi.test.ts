@@ -1,10 +1,24 @@
 import { expect } from 'chai';
 import { describe, it } from 'mocha';
 import { AuthApiError, createAuthApi } from '../src/auth/authApi.js';
+import { registerSchema } from '../src/components/auth/types.js';
 
-const user = { id: '0194c84b-cc90-7e53-a94a-4685be592c73', email: 'ana@example.com' };
+const user = { id: '0194c84b-cc90-7e53-a94a-4685be592c73', name: 'Ana Souza', email: 'ana@example.com' };
 
 describe('cliente da API de autenticação', () => {
+  it('exige nome e confirmação igual à senha no formulário de cadastro', () => {
+    const validRegistration = {
+      name: 'Ana Souza',
+      email: user.email,
+      password: 'senha-segura',
+      confirmPassword: 'senha-segura',
+    };
+
+    expect(registerSchema.safeParse(validRegistration).success).to.equal(true);
+    expect(registerSchema.safeParse({ ...validRegistration, confirmPassword: 'outra-senha' }).success).to.equal(false);
+    expect(registerSchema.safeParse({ ...validRegistration, name: ' ' }).success).to.equal(false);
+  });
+
   it('envia credenciais no login e inclui o cookie da sessão', async () => {
     let requestUrl = '';
     let requestInit: RequestInit | undefined;
@@ -23,15 +37,18 @@ describe('cliente da API de autenticação', () => {
     expect(result).to.deep.equal(user);
   });
 
-  it('usa o endpoint de cadastro sem acrescentar dados que a API não aceita', async () => {
+  it('envia nome, e-mail e senha no cadastro sem enviar a confirmação', async () => {
     let requestUrl = '';
-    const api = createAuthApi('http://api.test', async (input) => {
+    let requestInit: RequestInit | undefined;
+    const api = createAuthApi('http://api.test', async (input, init) => {
       requestUrl = String(input);
+      requestInit = init;
       return new Response(JSON.stringify({ user }), { status: 201 });
     });
 
-    expect(await api.register({ email: user.email, password: 'senha-segura' })).to.deep.equal(user);
+    expect(await api.register({ name: user.name, email: user.email, password: 'senha-segura' })).to.deep.equal(user);
     expect(requestUrl).to.equal('http://api.test/auth/register');
+    expect(JSON.parse(String(requestInit?.body))).to.deep.equal({ name: user.name, email: user.email, password: 'senha-segura' });
   });
 
   it('retorna erro tipado quando as credenciais são rejeitadas', async () => {

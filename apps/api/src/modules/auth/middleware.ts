@@ -6,6 +6,7 @@ import { hashSessionToken, SESSION_COOKIE_NAME } from './crypto.js';
 
 export type AuthenticatedUser = {
   id: string;
+  name: string;
   email: string;
 };
 
@@ -23,7 +24,7 @@ export async function authenticate(request: FastifyRequest, reply: FastifyReply)
   }
 
   const [sessionUser] = await db
-    .select({ id: users.id, email: users.email })
+    .select({ id: users.id, name: users.name, email: users.email })
     .from(sessions)
     .innerJoin(users, eq(sessions.userId, users.id))
     .where(

@@ -14,7 +14,8 @@ Ajudar pessoas a registrar e entender o dinheiro que entra e sai, sem conectar �
 
 ## Usuários e login
 
-- Cada conta possui um e-mail único e uma senha.
+- O cadastro de cada conta solicita nome, e-mail, senha e confirmação de senha; o e-mail é único.
+- A confirmação de senha deve ser igual à senha e serve apenas para validar o formulário, sem ser enviada ou armazenada.
 - O usuário precisa estar autenticado para acessar receitas, despesas, categorias e demais dados pessoais.
 - O usuário pode entrar e sair da conta.
 - O sistema deve informar credenciais inválidas sem revelar se o e-mail existe.

@@ -14,16 +14,18 @@ export function AuthPage({ view, onChangeView, onAuthenticated }: AuthPageProps)
   async function handleSubmit(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();
     setStatus(null);
-    const result = validateAuthForm(view, event);
+    const validation = validateAuthForm(view, event);
 
-    if (!result.success) {
-      setStatus({ type: 'error', message: result.error.issues[0]?.message ?? 'Confira os dados informados.' });
+    if (!validation.parsed.success) {
+      setStatus({ type: 'error', message: validation.parsed.error.issues[0]?.message ?? 'Confira os dados informados.' });
       return;
     }
 
     setIsSubmitting(true);
     try {
-      const user = isRegister ? await authApi.register(result.data) : await authApi.login(result.data);
+      const user = validation.view === 'register'
+        ? await authApi.register(validation.parsed.data)
+        : await authApi.login(validation.parsed.data);
       onAuthenticated(user);
     } catch (error) {
       setIsSubmitting(false);

@@ -51,7 +51,7 @@ A API fica disponível em `http://127.0.0.1:3333`, com a rota `GET /health` e a 
 
 A imagem usa um Dockerfile multi-stage: instala dependências e compila a API nas etapas de build; a imagem final contém apenas as dependências de produção e os arquivos compilados.
 
-Os endpoints de autenticação ficam em `/auth/register`, `/auth/login` e `/auth/logout`. Eles usam um cookie de sessão; a senha e o token da sessão não são expostos nas respostas.
+Os endpoints de autenticação ficam em `/auth/register`, `/auth/login`, `/auth/me` e `/auth/logout`. O cadastro recebe nome, e-mail e senha; a confirmação da senha é verificada no formulário e não é enviada à API. As rotas usam um cookie de sessão; a senha e o token da sessão não são expostos nas respostas.
 
 Para parar a API e o banco sem apagar os dados:
 

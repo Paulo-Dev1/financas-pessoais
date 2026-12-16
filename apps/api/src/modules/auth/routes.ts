@@ -14,14 +14,19 @@ import {
 } from './crypto.js';
 import { authenticate } from './middleware.js';
 
-const credentialsSchema = z.object({
+const loginCredentialsSchema = z.object({
   email: z.string().trim().email(),
   password: z.string().min(8),
+});
+
+const registerCredentialsSchema = loginCredentialsSchema.extend({
+  name: z.string().trim().min(2).max(100),
 });
 
 const userResponseSchema = z.object({
   user: z.object({
     id: z.uuid(),
+    name: z.string(),
     email: z.email(),
   }),
 });
@@ -50,7 +55,7 @@ const authRoutes: FastifyPluginAsyncZod = async (app) => {
       schema: {
         tags: ['Auth'],
         summary: 'Cria uma conta e inicia uma sessão',
-        body: credentialsSchema,
+        body: registerCredentialsSchema,
         response: {
           201: userResponseSchema,
           409: messageResponseSchema,
@@ -61,9 +66,10 @@ const authRoutes: FastifyPluginAsyncZod = async (app) => {
     async (request, reply) => {
       const email = normalizeEmail(request.body.email);
       const passwordHash = await hashPassword(request.body.password);
+      const name = request.body.name.trim();
 
       try {
-        const [user] = await db.insert(users).values({ email, passwordHash }).returning({ id: users.id, email: users.email });
+        const [user] = await db.insert(users).values({ name, email, passwordHash }).returning({ id: users.id, name: users.name, email: users.email });
         if (!user) return reply.code(500).send({ message: 'Unable to create account' });
 
         const token = createSessionToken();
@@ -89,7 +95,7 @@ const authRoutes: FastifyPluginAsyncZod = async (app) => {
       schema: {
         tags: ['Auth'],
         summary: 'Autentica uma conta e inicia uma sessão',
-        body: credentialsSchema,
+        body: loginCredentialsSchema,
         response: {
           200: userResponseSchema,
           401: messageResponseSchema,
@@ -112,7 +118,7 @@ const authRoutes: FastifyPluginAsyncZod = async (app) => {
         expiresAt: new Date(Date.now() + SESSION_DURATION_SECONDS * 1000),
       });
       setSessionCookie(reply, token);
-      return { user: { id: user.id, email: user.email } };
+      return { user: { id: user.id, name: user.name, email: user.email } };
     },
   );
 

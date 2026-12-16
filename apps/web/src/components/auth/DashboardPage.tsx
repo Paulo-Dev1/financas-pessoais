@@ -28,7 +28,7 @@ export function DashboardPage({ user, isLoggingOut, errorMessage, onLogout }: Da
         </header>
 
         <section aria-labelledby="dashboardTitle" className="rounded-md border border-light-outline-variant bg-light-surface-container-lowest p-6 sm:p-8">
-          <h1 id="dashboardTitle" className="font-headline text-headline-lg">Olá, {user.email}</h1>
+          <h1 id="dashboardTitle" className="font-headline text-headline-lg">Olá, {user.name}</h1>
           <p className="mt-2 font-body text-body-md text-light-on-surface-variant">
             Sua área pessoal está protegida pela sessão da sua conta.
           </p>

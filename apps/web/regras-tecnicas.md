@@ -13,6 +13,7 @@
 
 - O app web é responsável pela interface e pela experiência de uso.
 - O app deve ter telas de login e cadastro usando e-mail e senha.
+- O cadastro solicita nome, e-mail, senha e confirmação de senha; validar a confirmação na interface e enviar à API somente nome, e-mail e senha.
 - O frontend deve tratar a sessão recebida pela API e direcionar usuários não autenticados para o login.
 - O frontend não deve armazenar senha nem decidir sozinho se uma rota privada pode ser acessada.
 - Regras de negócio importantes devem ser validadas também pela API; validação no navegador serve para orientar a pessoa, não para proteger os dados.

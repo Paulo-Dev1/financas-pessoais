@@ -5,6 +5,7 @@ export const users = pgTable(
   'users',
   {
     id: uuid('id').primaryKey().$defaultFn(uuidv7),
+    name: text('name').notNull(),
     email: text('email').notNull(),
     // Este campo guarda somente o resultado do algoritmo de hash da senha.
     passwordHash: text('password_hash').notNull(),

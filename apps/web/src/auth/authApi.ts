@@ -2,6 +2,7 @@ import { z } from 'zod';
 
 const userSchema = z.object({
   id: z.uuid(),
+  name: z.string(),
   email: z.email(),
 });
 
@@ -10,6 +11,7 @@ const errorResponseSchema = z.object({ message: z.string() });
 
 export type AuthUser = z.infer<typeof userSchema>;
 export type Credentials = { email: string; password: string };
+export type RegisterCredentials = Credentials & { name: string };
 
 const configuredApiUrl = (import.meta as ImportMeta & { env?: { VITE_API_URL?: string } }).env?.VITE_API_URL
   ?? 'http://localhost:3333';
@@ -47,7 +49,7 @@ export function createAuthApi(baseUrl: string, fetcher: typeof fetch = fetch) {
   }
 
   return {
-    register(credentials: Credentials) {
+    register(credentials: RegisterCredentials) {
       return request('/auth/register', { method: 'POST', body: JSON.stringify(credentials) });
     },
     login(credentials: Credentials) {

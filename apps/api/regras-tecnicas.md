@@ -17,6 +17,7 @@
 
 - A API é responsável por autenticação, autorização, validação e aplicação das regras de negócio.
 - O login usa e-mail e senha; a senha deve ser armazenada somente como hash seguro.
+- O cadastro recebe nome, e-mail e senha. A confirmação da senha é uma validação do formulário web e não deve ser armazenada pela API.
 - O hash da senha usa `scrypt`; a API nunca persiste a senha original.
 - Rotas privadas devem passar por um middleware de autenticação que identifica o usuário antes do handler.
 - O middleware deve rejeitar requisições sem sessão válida e disponibilizar o usuário autenticado ao restante da requisição.
