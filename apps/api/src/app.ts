@@ -1,9 +1,11 @@
 import cors from '@fastify/cors';
+import cookie from '@fastify/cookie';
 import swagger from '@fastify/swagger';
 import Fastify from 'fastify';
 import ScalarApiReference from '@scalar/fastify-api-reference';
 import { jsonSchemaTransform, serializerCompiler, validatorCompiler } from 'fastify-type-provider-zod';
 import healthRoutes from './routes/health.js';
+import authRoutes from './modules/auth/routes.js';
 
 export function buildApp() {
   const app = Fastify({ logger: true });
@@ -13,7 +15,10 @@ export function buildApp() {
 
   void app.register(cors, {
     origin: process.env.WEB_ORIGIN ?? 'http://localhost:5173',
+    credentials: true,
   });
+
+  void app.register(cookie);
 
   void app.register(swagger, {
     openapi: {
@@ -34,6 +39,7 @@ export function buildApp() {
   });
 
   void app.register(healthRoutes);
+  void app.register(authRoutes);
 
   return app;
 }

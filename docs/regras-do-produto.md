@@ -19,6 +19,7 @@ Ajudar pessoas a registrar e entender o dinheiro que entra e sai, sem conectar �
 - O usuário pode entrar e sair da conta.
 - O sistema deve informar credenciais inválidas sem revelar se o e-mail existe.
 - Senhas nunca são armazenadas ou exibidas em texto aberto.
+- A sessão do usuário pode ser encerrada e deve deixar de autorizar novas requisições.
 
 ## Movimentações
 

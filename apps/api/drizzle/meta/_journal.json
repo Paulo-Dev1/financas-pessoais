@@ -15,6 +15,13 @@
       "when": 1796422776924,
       "tag": "0001_slimy_supreme_intelligence",
       "breakpoints": true
+    },
+    {
+      "idx": 2,
+      "version": "7",
+      "when": 1796816682085,
+      "tag": "0002_lean_wendigo",
+      "breakpoints": true
     }
   ]
 }

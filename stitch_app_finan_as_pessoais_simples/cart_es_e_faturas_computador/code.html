@@ -1,0 +1,407 @@
+<!DOCTYPE html><html lang="pt-BR"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Cartões e Faturas — Finanças Pessoais</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'income': '#14422D',
+        'on-income': '#FFFFFF',
+        'income-container': '#CAFCDD',
+        'on-income-container': '#002112',
+        'expense': '#BA1A1A',
+        'on-expense': '#FFFFFF',
+        'expense-container': '#FFEDEA',
+        'on-expense-container': '#410002',
+        'warning': '#994703',
+        'on-warning': '#FFFFFF',
+        'warning-container': '#FFEDE5',
+        'on-warning-container': '#321200',
+        'light-primary': '#14422D',
+        'light-on-primary': '#FFFFFF',
+        'light-primary-container': '#2D5A43',
+        'light-on-primary-container': '#FFFFFF',
+        'light-secondary': '#994703',
+        'light-on-secondary': '#FFFFFF',
+        'light-secondary-container': '#FFDBC9',
+        'light-on-secondary-container': '#321200',
+        'light-tertiary': '#5B2D2F',
+        'light-on-tertiary': '#FFFFFF',
+        'light-tertiary-container': '#FFDADA',
+        'light-on-tertiary-container': '#350F12',
+        'light-error': '#BA1A1A',
+        'light-on-error': '#FFFFFF',
+        'light-error-container': '#FFDAD6',
+        'light-on-error-container': '#410002',
+        'light-background': '#F9FAF6',
+        'light-on-background': '#1A1C1A',
+        'light-surface': '#F9FAF6',
+        'light-surface-dim': '#D9DAD7',
+        'light-surface-bright': '#FFFFFF',
+        'light-surface-container-lowest': '#FFFFFF',
+        'light-surface-container-low': '#F3F4F0',
+        'light-surface-container': '#EDEEEA',
+        'light-surface-container-high': '#E7E9E5',
+        'light-surface-container-highest': '#E2E3DF',
+        'light-on-surface': '#1A1C1A',
+        'light-surface-variant': '#DDE5DD',
+        'light-on-surface-variant': '#414943',
+        'light-outline': '#717973',
+        'light-outline-variant': '#C0C9C1',
+        'light-inverse-surface': '#2E312F',
+        'light-inverse-on-surface': '#F0F1ED',
+        'light-inverse-primary': '#A1D1B4',
+        'dark-primary': '#A1D1B4',
+        'dark-on-primary': '#063824',
+        'dark-primary-container': '#2D5A43',
+        'dark-on-primary-container': '#FFFFFF',
+        'dark-secondary': '#FFB68C',
+        'dark-on-secondary': '#532200',
+        'dark-secondary-container': '#964400',
+        'dark-on-secondary-container': '#FFEDE5',
+        'dark-tertiary': '#FAB5B6',
+        'dark-on-tertiary': '#4F2325',
+        'dark-tertiary-container': '#764345',
+        'dark-on-tertiary-container': '#FFDADA',
+        'dark-error': '#FFB4AB',
+        'dark-on-error': '#690005',
+        'dark-error-container': '#93000A',
+        'dark-on-error-container': '#FFDAD6',
+        'dark-background': '#111412',
+        'dark-on-background': '#E2E3DF',
+        'dark-surface': '#111412',
+        'dark-surface-dim': '#111412',
+        'dark-surface-bright': '#373A37',
+        'dark-surface-container-lowest': '#0C0F0D',
+        'dark-surface-container-low': '#1A1C1A',
+        'dark-surface-container': '#1E201E',
+        'dark-surface-container-high': '#282B28',
+        'dark-surface-container-highest': '#333533',
+        'dark-on-surface': '#E2E3DF',
+        'dark-surface-variant': '#414943',
+        'dark-on-surface-variant': '#C0C9C1',
+        'dark-outline': '#8B938C',
+        'dark-outline-variant': '#414943',
+        'dark-inverse-surface': '#E2E3DF',
+        'dark-inverse-on-surface': '#2E312F',
+        'dark-inverse-primary': '#3A674F',
+      },
+      borderRadius: {
+        'sm': '4px',
+        'DEFAULT': '6px',
+        'md': '8px',
+        'lg': '12px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section': '32px',
+        'page-margin': '24px',
+      },
+      fontFamily: {
+        'display': ['"DM Sans"', 'sans-serif'],
+        'headline': ['"DM Sans"', 'sans-serif'],
+        'title': ['"DM Sans"', 'sans-serif'],
+        'body': ['"Commissioner"', 'sans-serif'],
+        'label': ['"Commissioner"', 'sans-serif'],
+        'mono': ['"DM Mono"', 'monospace'],
+      },
+      fontSize: {
+        'display-md': ['36px', { lineHeight: '42px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'display-md-mobile': ['28px', { lineHeight: '34px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-lg': ['24px', { lineHeight: '30px', letterSpacing: '-0.2px', fontWeight: '700' }],
+        'headline-md': ['20px', { lineHeight: '26px', letterSpacing: '-0.1px', fontWeight: '600' }],
+        'title-md': ['16px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-lg': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['13px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0.1px', fontWeight: '600' }],
+        'label-md': ['12px', { lineHeight: '16px', letterSpacing: '0.2px', fontWeight: '600' }],
+        'mono-sm': ['12px', { lineHeight: '16px', letterSpacing: '0px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '120ms',
+        'surface-enter': '200ms',
+        'surface-exit': '150ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&amp;family=Commissioner:wght@400;500;600;700&amp;family=DM+Mono:wght@400;500&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>.material-symbols-outlined { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; }</style>
+</head>
+<body class="bg-light-surface text-light-on-surface font-body">
+  <div class="min-h-[1024px] bg-light-surface text-light-on-surface flex" data-stitch-vh="min-h-[1024px]===min-h-screen">
+    <!-- Barra Lateral (Shell Compartilhado) -->
+    <aside class="hidden lg:flex w-64 shrink-0 min-h-[1024px] bg-light-surface-container-lowest border-r border-light-outline-variant flex-col justify-between p-6" data-stitch-vh="min-h-[1024px]===min-h-screen">
+      <div>
+        <div class="flex items-center gap-3">
+          <span class="inline-flex items-center justify-center w-9 h-9 rounded-md bg-light-primary text-light-on-primary shrink-0">
+            <span class="material-symbols-outlined text-[20px]" aria-hidden="true">account_balance_wallet</span>
+          </span>
+          <div>
+            <p class="font-headline text-title-md text-light-on-surface" data-design-text-token="title-md">Finanças Pessoais</p>
+            <p class="font-body text-body-sm text-light-on-surface-variant" data-design-text-token="body-sm">Controle manual</p>
+          </div>
+        </div>
+
+        <nav aria-label="Navegação principal" class="flex flex-col gap-1.5 mt-8">
+          <a href="../visao-geral-desktop/VisaoGeralDesktop.html" class="flex items-center gap-3 px-3 py-2.5 rounded text-light-on-surface-variant hover:bg-light-surface-container-low hover:text-light-on-surface font-label text-label-lg transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-[20px]" aria-hidden="true">dashboard</span>
+            <span data-design-text-token="label-lg">Visão geral</span>
+          </a>
+          <a href="../movimentacoes-desktop/MovimentacoesDesktop.html" class="flex items-center gap-3 px-3 py-2.5 rounded text-light-on-surface-variant hover:bg-light-surface-container-low hover:text-light-on-surface font-label text-label-lg transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-[20px]" aria-hidden="true">receipt_long</span>
+            <span data-design-text-token="label-lg">Movimentações</span>
+          </a>
+          <a href="../cartoes-desktop/CartoesDesktop.html" aria-current="page" class="flex items-center gap-3 px-3 py-2.5 rounded bg-light-primary text-light-on-primary font-label text-label-lg">
+            <span class="material-symbols-outlined text-[20px]" aria-hidden="true">credit_card</span>
+            <span data-design-text-token="label-lg">Cartões</span>
+          </a>
+          <a href="../categorias-desktop/CategoriasDesktop.html" class="flex items-center gap-3 px-3 py-2.5 rounded text-light-on-surface-variant hover:bg-light-surface-container-low hover:text-light-on-surface font-label text-label-lg transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-[20px]" aria-hidden="true">category</span>
+            <span data-design-text-token="label-lg">Categorias</span>
+          </a>
+        </nav>
+      </div>
+
+      <div class="p-3 rounded-md bg-light-surface-container-low border border-light-outline-variant">
+        <p class="font-label text-label-md text-light-on-surface" data-design-text-token="label-md">Dados de demonstração</p>
+        <p class="font-body text-body-sm text-light-on-surface-variant mt-0.5" data-design-text-token="body-sm">Lançamentos manuais de exemplo em reais (R$).</p>
+      </div>
+    </aside>
+
+    <!-- Conteúdo Principal -->
+    <main class="flex-1 min-w-0 p-8">
+      <div class="max-w-5xl mx-auto flex flex-col gap-8">
+        <header class="flex flex-wrap items-center justify-between gap-4">
+          <div>
+            <h1 class="font-headline text-headline-lg text-light-on-surface" data-design-text-token="headline-lg">Cartões e faturas</h1>
+            <p class="font-body text-body-md text-light-on-surface-variant mt-1" data-design-text-token="body-md">Acompanhe o total de cada fatura e registre compras manualmente.</p>
+          </div>
+          <button id="openPurchaseBtn" data-component-id="button-with-icon" data-component-type="button" data-component-variant="with-icon" type="button" class="inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded bg-light-primary text-light-on-primary font-label text-label-lg hover:bg-light-primary-container cursor-pointer">
+            <span class="material-symbols-outlined text-[20px]" aria-hidden="true">add</span>
+            <span data-design-text-token="label-lg">Registrar compra no cartão</span>
+          </button>
+        </header>
+
+        <!-- Lista Simples de Cartões e Suas Faturas -->
+        <section aria-label="Cartões cadastrados" id="cardsGrid" class="grid grid-cols-2 gap-4 items-stretch"></section>
+
+        <!-- Compras Associadas à Fatura Selecionada -->
+        <section class="bg-light-surface-container-lowest border border-light-outline-variant rounded-md overflow-hidden">
+          <header class="px-6 py-4 border-b border-light-outline-variant flex items-center justify-between gap-4">
+            <div>
+              <h2 id="purchasesHeading" class="font-headline text-headline-md text-light-on-surface" data-design-text-token="headline-md">Compras da fatura — Cartão Sálvia</h2>
+              <p class="font-body text-body-sm text-light-on-surface-variant" data-design-text-token="body-sm">Lançamentos diretos à vista, sem juros ou parcelamento.</p>
+            </div>
+            <span id="purchasesTotalBadge" class="font-title text-title-md text-light-on-surface tabular-nums" data-design-text-token="title-md">Total: R$ 1.284,50</span>
+          </header>
+
+          <ul id="purchasesList" class="divide-y divide-light-outline-variant"></ul>
+
+          <div id="emptyPurchases" class="hidden px-6 py-10 text-center flex flex-col items-center gap-2.5">
+            <span class="inline-flex items-center justify-center w-11 h-11 rounded-full bg-light-surface-container text-light-on-surface-variant">
+              <span class="material-symbols-outlined text-[22px]" aria-hidden="true">credit_card</span>
+            </span>
+            <h3 class="font-headline text-title-md text-light-on-surface" data-design-text-token="title-md">Nenhuma compra registrada nesta fatura</h3>
+            <p class="font-body text-body-sm text-light-on-surface-variant" data-design-text-token="body-sm">Adicione uma compra manual para acompanhar o total deste cartão.</p>
+          </div>
+        </section>
+      </div>
+    </main>
+  </div>
+
+  <!-- Modal: Registrar Compra no Cartão -->
+  <dialog id="purchaseDialog" data-component-id="modal-standard" data-component-type="modal" data-component-variant="standard" aria-labelledby="purchaseDialogTitle" class="rounded-lg border border-light-outline-variant bg-light-surface-container-lowest text-light-on-surface p-0 w-full max-w-md backdrop:bg-light-on-surface/40">
+    <form id="purchaseForm" method="dialog">
+      <header class="flex items-start justify-between gap-4 px-6 pt-5 pb-4 border-b border-light-outline-variant">
+        <div>
+          <h2 id="purchaseDialogTitle" class="font-headline text-headline-md text-light-on-surface" data-design-text-token="headline-md">Registrar compra no cartão</h2>
+          <p class="font-body text-body-sm text-light-on-surface-variant mt-0.5" data-design-text-token="body-sm">Informe descrição, valor, data e cartão.</p>
+        </div>
+        <button id="closePurchaseBtn" type="button" aria-label="Fechar janela" class="w-8 h-8 rounded text-light-on-surface-variant hover:bg-light-surface-container cursor-pointer">
+          <span class="material-symbols-outlined text-[20px]" aria-hidden="true">close</span>
+        </button>
+      </header>
+      <div class="px-6 py-5 flex flex-col gap-4">
+        <label class="flex flex-col gap-1.5">
+          <span class="font-label text-label-md text-light-on-surface" data-design-text-token="label-md">Descrição da compra</span>
+          <input id="purchaseDesc" type="text" required placeholder="Ex.: Padaria Estrela" class="w-full rounded border border-light-outline-variant bg-light-surface-container-lowest px-3 py-2 text-body-md text-light-on-surface">
+        </label>
+        <div class="grid grid-cols-2 gap-3">
+          <label class="flex flex-col gap-1.5">
+            <span class="font-label text-label-md text-light-on-surface" data-design-text-token="label-md">Valor (R$)</span>
+            <input id="purchaseValue" type="text" inputmode="decimal" required placeholder="0,00" class="w-full rounded border border-light-outline-variant bg-light-surface-container-lowest px-3 py-2 text-body-md text-light-on-surface tabular-nums">
+          </label>
+          <label class="flex flex-col gap-1.5">
+            <span class="font-label text-label-md text-light-on-surface" data-design-text-token="label-md">Data</span>
+            <input id="purchaseDate" type="date" value="2026-12-16" required class="w-full rounded border border-light-outline-variant bg-light-surface-container-lowest px-3 py-2 text-body-md text-light-on-surface">
+          </label>
+        </div>
+        <label class="flex flex-col gap-1.5">
+          <span class="font-label text-label-md text-light-on-surface" data-design-text-token="label-md">Cartão</span>
+          <select id="purchaseCard" class="w-full rounded border border-light-outline-variant bg-light-surface-container-lowest px-3 py-2 text-body-md text-light-on-surface">
+            <option value="salvia">Cartão Sálvia (Final 4821)</option>
+            <option value="terracota">Cartão Terracota (Final 1094)</option>
+          </select>
+        </label>
+      </div>
+      <footer class="px-6 py-4 bg-light-surface-container-low border-t border-light-outline-variant flex items-center justify-end gap-3">
+        <button id="cancelPurchaseBtn" type="button" class="px-4 py-2 rounded border border-light-outline-variant bg-light-surface-container-lowest text-light-on-surface font-label text-label-lg cursor-pointer">
+          <span data-design-text-token="label-lg">Cancelar</span>
+        </button>
+        <button type="submit" class="px-4 py-2 rounded bg-light-primary text-light-on-primary font-label text-label-lg cursor-pointer">
+          <span data-design-text-token="label-lg">Salvar compra</span>
+        </button>
+      </footer>
+    </form>
+  </dialog>
+
+  <script>
+    (function () {
+      const cards = [
+        { id: 'salvia', name: 'Cartão Sálvia', last4: '4821', billMonth: 'Fatura de dezembro', status: 'Aberta', statusVariant: 'warning' },
+        { id: 'terracota', name: 'Cartão Terracota', last4: '1094', billMonth: 'Fatura de dezembro', status: 'Fechada', statusVariant: 'neutral' }
+      ];
+      let selectedCardId = 'salvia';
+      let purchases = [
+        { id: 1, cardId: 'salvia', desc: 'Loja de Roupas', date: '14/12/2026', value: 692.00 },
+        { id: 2, cardId: 'salvia', desc: 'Mercado Dia', date: '11/12/2026', value: 342.00 },
+        { id: 3, cardId: 'salvia', desc: 'Farmácia Vida', date: '08/12/2026', value: 186.50 },
+        { id: 4, cardId: 'salvia', desc: 'Padaria Estrela', date: '04/12/2026', value: 64.00 },
+        { id: 5, cardId: 'terracota', desc: 'Livraria Cultura', date: '09/12/2026', value: 524.00 },
+        { id: 6, cardId: 'terracota', desc: 'Transporte App', date: '03/12/2026', value: 118.00 }
+      ];
+
+      const formatBRL = (v) => v.toLocaleString('pt-BR', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+
+      function render() {
+        const cardsGrid = document.getElementById('cardsGrid');
+        cardsGrid.innerHTML = cards.map((c) => {
+          const cardPurchases = purchases.filter((p) => p.cardId === c.id);
+          const total = cardPurchases.reduce((a, b) => a + b.value, 0);
+          const isSelected = c.id === selectedCardId;
+          const borderClass = isSelected ? 'border-light-primary ring-1 ring-light-primary' : 'border-light-outline-variant';
+          const statusClass = c.statusVariant === 'warning' ? 'bg-warning-container text-on-warning-container' : 'bg-light-surface-container text-light-on-surface-variant';
+          const statusIcon = c.statusVariant === 'warning' ? 'schedule' : 'check_circle';
+
+          return `
+            <article data-card-id="${c.id}" class="h-full bg-light-surface-container-lowest border ${borderClass} rounded-md p-5 flex flex-col justify-between gap-4 cursor-pointer">
+              <header class="flex items-start justify-between gap-3">
+                <div class="flex items-center gap-3">
+                  <span class="inline-flex items-center justify-center w-9 h-9 rounded-md bg-light-surface-container text-light-on-surface shrink-0">
+                    <span class="material-symbols-outlined text-[20px]" aria-hidden="true">credit_card</span>
+                  </span>
+                  <div>
+                    <h2 class="font-title text-title-md text-light-on-surface" data-design-text-token="title-md">${c.name}</h2>
+                    <p class="font-mono text-mono-sm text-light-on-surface-variant" data-design-text-token="mono-sm">Final ${c.last4} • ${c.billMonth}</p>
+                  </div>
+                </div>
+                <span class="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full font-label text-label-md ${statusClass}" data-design-text-token="label-md">
+                  <span class="material-symbols-outlined text-[14px]" aria-hidden="true">${statusIcon}</span>
+                  ${c.status}
+                </span>
+              </header>
+              <div class="flex items-end justify-between gap-3 pt-2 border-t border-light-outline-variant">
+                <div>
+                  <span class="font-label text-label-md text-light-on-surface-variant" data-design-text-token="label-md">Total da fatura</span>
+                  <p class="font-headline text-headline-lg text-light-on-surface tabular-nums" data-design-text-token="headline-lg">R$ ${formatBRL(total)}</p>
+                </div>
+                <span class="font-body text-body-sm text-light-on-surface-variant" data-design-text-token="body-sm">${cardPurchases.length} ${cardPurchases.length === 1 ? 'compra' : 'compras'}</span>
+              </div>
+            </article>
+          `;
+        }).join('');
+
+        const activeCard = cards.find((c) => c.id === selectedCardId);
+        const listItems = purchases.filter((p) => p.cardId === selectedCardId);
+        const totalActive = listItems.reduce((a, b) => a + b.value, 0);
+
+        document.getElementById('purchasesHeading').textContent = `Compras da fatura — ${activeCard.name}`;
+        document.getElementById('purchasesTotalBadge').textContent = `Total: R$ ${formatBRL(totalActive)}`;
+
+        const listEl = document.getElementById('purchasesList');
+        const emptyEl = document.getElementById('emptyPurchases');
+        if (listItems.length === 0) {
+          listEl.innerHTML = '';
+          emptyEl.classList.remove('hidden');
+          return;
+        }
+        emptyEl.classList.add('hidden');
+        listEl.innerHTML = listItems.map((p) => `
+          <li class="px-6 py-4 flex items-center justify-between gap-4">
+            <div class="flex items-center gap-3 min-w-0">
+              <span class="inline-flex items-center justify-center w-8 h-8 rounded bg-light-surface-container text-light-on-surface-variant shrink-0">
+                <span class="material-symbols-outlined text-[18px]" aria-hidden="true">shopping_bag</span>
+              </span>
+              <div class="min-w-0">
+                <p class="font-title text-title-md text-light-on-surface truncate" data-design-text-token="title-md">${p.desc}</p>
+                <p class="font-body text-body-sm text-light-on-surface-variant" data-design-text-token="body-sm">${p.date}</p>
+              </div>
+            </div>
+            <span class="font-title text-title-md text-light-on-surface tabular-nums shrink-0" data-design-text-token="title-md">R$ ${formatBRL(p.value)}</span>
+          </li>
+        `).join('');
+      }
+
+      document.getElementById('cardsGrid').addEventListener('click', (e) => {
+        const card = e.target.closest('article[data-card-id]');
+        if (!card) return;
+        selectedCardId = card.dataset.cardId;
+        render();
+      });
+
+      const dialog = document.getElementById('purchaseDialog');
+      document.getElementById('openPurchaseBtn').addEventListener('click', () => {
+        document.getElementById('purchaseCard').value = selectedCardId;
+        dialog.showModal();
+      });
+      document.getElementById('closePurchaseBtn').addEventListener('click', () => dialog.close());
+      document.getElementById('cancelPurchaseBtn').addEventListener('click', () => dialog.close());
+
+      document.getElementById('purchaseForm').addEventListener('submit', (e) => {
+        e.preventDefault();
+        const desc = document.getElementById('purchaseDesc').value.trim();
+        const rawVal = document.getElementById('purchaseValue').value.replace(/\./g, '').replace(',', '.');
+        const value = parseFloat(rawVal);
+        const dateVal = document.getElementById('purchaseDate').value;
+        const [y, m, d] = dateVal.split('-');
+        const cardId = document.getElementById('purchaseCard').value;
+        if (!desc || isNaN(value) || value <= 0) return;
+
+        purchases.unshift({ id: Date.now(), cardId, desc, date: `${d}/${m}/${y}`, value });
+        selectedCardId = cardId;
+        e.target.reset();
+        dialog.close();
+        render();
+      });
+
+      render();
+    })();
+  </script>
+
+
+</body></html>
