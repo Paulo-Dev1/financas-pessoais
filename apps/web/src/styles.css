@@ -1,12 +1,60 @@
+@import url('https://fonts.googleapis.com/css2?family=Commissioner:wght@400;500;600;700&family=DM+Mono:wght@400;500&family=DM+Sans:wght@400;500;600;700&display=swap');
 @import 'tailwindcss';
 
+@theme {
+  --color-light-primary: #14422d;
+  --color-light-primary-container: #2d5a43;
+  --color-light-on-primary: #ffffff;
+  --color-light-surface: #f9faf6;
+  --color-light-surface-container-lowest: #ffffff;
+  --color-light-surface-container-low: #f3f4f0;
+  --color-light-on-surface: #1a1c1a;
+  --color-light-on-surface-variant: #414943;
+  --color-light-placeholder: rgb(65 73 67 / 52%);
+  --color-light-outline-variant: #c0c9c1;
+  --color-light-error-container: #ffdad6;
+  --color-light-on-error-container: #410002;
+  --color-income-container: #cafcdd;
+  --color-on-income-container: #002112;
+  --font-headline: 'DM Sans', sans-serif;
+  --font-body: 'Commissioner', sans-serif;
+  --font-label: 'Commissioner', sans-serif;
+  --text-headline-lg: 24px;
+  --text-headline-lg--line-height: 30px;
+  --text-headline-md: 20px;
+  --text-headline-md--line-height: 26px;
+  --text-title-md: 16px;
+  --text-title-md--line-height: 22px;
+  --text-body-md: 14px;
+  --text-body-md--line-height: 20px;
+  --text-body-sm: 13px;
+  --text-body-sm--line-height: 18px;
+  --text-label-lg: 14px;
+  --text-label-lg--line-height: 20px;
+  --text-label-md: 12px;
+  --text-label-md--line-height: 16px;
+}
+
 :root {
-  font-family: Inter, ui-sans-serif, system-ui, sans-serif;
-  color-scheme: dark;
-  background: #020617;
+  font-family: 'Commissioner', ui-sans-serif, system-ui, sans-serif;
+  background: #f9faf6;
 }
 
 body {
   margin: 0;
   min-width: 320px;
+}
+
+button,
+input {
+  font: inherit;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    scroll-behavior: auto !important;
+    transition-duration: 0.01ms !important;
+  }
 }

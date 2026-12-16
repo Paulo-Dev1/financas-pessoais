@@ -11,10 +11,20 @@
 - Zod com `fastify-type-provider-zod` para validação e schemas da API
 - Scalar para consultar a documentação OpenAPI
 - pnpm como gerenciador de pacotes
+- Mocha para executar testes e Chai (`expect`) para asserções
 
 ## Organização e responsabilidades
 
 - A API é responsável por autenticação, autorização, validação e aplicação das regras de negócio.
+- O login usa e-mail e senha; a senha deve ser armazenada somente como hash seguro.
+- O cadastro recebe nome, e-mail e senha. A confirmação da senha é uma validação do formulário web e não deve ser armazenada pela API.
+- O hash da senha usa `scrypt`; a API nunca persiste a senha original.
+- Rotas privadas devem passar por um middleware de autenticação que identifica o usuário antes do handler.
+- O middleware deve rejeitar requisições sem sessão válida e disponibilizar o usuário autenticado ao restante da requisição.
+- A sessão deve guardar no banco apenas o hash do token; o token original fica no cookie do cliente.
+- O cookie de sessão deve ser `HttpOnly`, usar `SameSite` e ser `Secure` em produção.
+- Consultas e alterações de dados devem filtrar pelo usuário autenticado, além de validar a entrada.
+- Login e logout são responsabilidades da API; o frontend não acessa o banco diretamente.
 - Organizar o código por domínio ou funcionalidade, mantendo regras de negócio fora dos handlers HTTP quando isso melhorar a clareza.
 - Começar com uma estrutura pequena; adotar padrões adicionais de DDD apenas quando resolverem um problema real.
 - A API é a única parte da aplicação que acessa o PostgreSQL.
@@ -40,4 +50,9 @@
 - Instalar `@fastify/multipart` somente se surgir uma funcionalidade que aceite upload de arquivos.
 - Manter documentação OpenAPI alinhada às rotas e schemas publicados.
 - Adicionar dependências quando houver uma necessidade concreta do produto.
+- Ao criar uma funcionalidade ou corrigir um bug, adicionar ou atualizar testes para o comportamento afetado e executar os testes relevantes antes de concluir.
+- Começar com testes unitários para funções e regras isoladas. Usar mocks, stubs, spies ou fakes somente quando ajudarem a isolar uma dependência externa ou observar uma interação importante.
+- Testar endpoints Fastify com `app.inject()`, verificando status HTTP, corpo, cabeçalhos/cookies e validações relevantes sem iniciar um servidor real.
+- Testes que dependem de PostgreSQL devem usar uma instância isolada de teste. Não apontar testes para o banco local de desenvolvimento ou para produção; adotar Testcontainers quando os testes de integração com banco forem necessários.
+- Manter a pirâmide simples: mais testes unitários, alguns testes de integração e poucos testes E2E para fluxos essenciais. Adicionar cobertura, testes de contrato, performance e CI gradualmente, quando trouxerem valor ao projeto.
 - Comentar o código novo em português, explicando o propósito de funções, decisões técnicas e regras de negócio; manter os comentários atualizados junto com a implementação.
