@@ -11,6 +11,7 @@
     "test": "node --import tsx ./node_modules/mocha/bin/mocha.js \"test/**/*.test.ts\"",
     "db:generate": "drizzle-kit generate",
     "db:migrate": "tsx src/db/migrate.ts",
+    "db:seed:categories": "tsx src/db/seed-categories.ts",
     "db:studio": "drizzle-kit studio"
   },
   "dependencies": {
@@ -27,6 +28,7 @@
     "zod": "^4.6.7"
   },
   "devDependencies": {
+    "@testcontainers/postgresql": "^12.2.3",
     "@types/node": "^26.6.11",
     "chai": "^6.3.0",
     "drizzle-kit": "^0.31.11",

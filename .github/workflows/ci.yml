@@ -1,0 +1,27 @@
+name: CI
+
+on:
+  pull_request:
+  push:
+    branches: [main, master]
+
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: pnpm/action-setup@v4
+        with:
+          version: 11.25.0
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+          cache: pnpm
+      - run: pnpm install --frozen-lockfile
+      - run: pnpm --filter @financas-pessoais/api typecheck
+      - run: pnpm --filter @financas-pessoais/api test
+      - run: pnpm --filter @financas-pessoais/api build
+      - run: pnpm --filter @financas-pessoais/web typecheck
+      - run: pnpm --filter @financas-pessoais/web test
+      - run: pnpm --filter @financas-pessoais/web build
+      - run: pnpm --filter @financas-pessoais/web test:e2e

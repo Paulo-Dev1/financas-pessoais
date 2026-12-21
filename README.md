@@ -93,6 +93,20 @@ Para executar os testes configurados:
 pnpm --filter @financas-pessoais/web test
 ```
 
+Os testes de integração da API usam Testcontainers e precisam de Docker ativo. Eles iniciam um PostgreSQL temporário, aplicam as migrations e descartam o container ao final:
+
+```sh
+pnpm --filter @financas-pessoais/api test
+```
+
+O workflow do GitHub Actions executa typecheck, testes e builds da API e da interface em cada pull request e push para `main` ou `master`.
+
+O E2E usa um PostgreSQL temporário em tmpfs e executa o fluxo de cadastro, lançamento, resumo e saída:
+
+```sh
+pnpm --filter @financas-pessoais/web test:e2e
+```
+
 ## Migrations da API
 
 Os comandos do banco ficam no pacote da API:

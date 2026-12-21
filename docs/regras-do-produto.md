@@ -45,6 +45,13 @@ Ajudar pessoas a registrar e entender o dinheiro que entra e sai, sem conectar �
 - A primeira versão deve mostrar valores e status da fatura sem calcular juros ou encargos.
 - Parcelamento pode ser incluído depois do fluxo básico de compras e faturas.
 
+### Regra de fechamento da primeira versão
+
+- A compra feita no próprio dia de fechamento entra na fatura que fecha nesse dia.
+- Compras feitas depois do dia de fechamento entram na fatura seguinte.
+- O vencimento é apresentado conforme o dia configurado no cartão, ajustado ao último dia quando o mês não tiver esse dia.
+- O pagamento é apenas uma marcação manual; não existe cobrança, juros ou encargos calculados.
+
 ## Privacidade e segurança
 
 - O produto não solicita credenciais bancárias nem se conecta a instituições financeiras.

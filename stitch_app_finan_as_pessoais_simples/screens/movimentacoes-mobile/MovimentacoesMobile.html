@@ -1,0 +1,448 @@
+<!DOCTYPE html><html lang="pt-BR"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Movimentações (Celular) — Finanças Pessoais</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config" data-stitch-original-src="5b482e61b996d1c4===../../tailwind.config.js">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'income': '#14422D',
+        'on-income': '#FFFFFF',
+        'income-container': '#CAFCDD',
+        'on-income-container': '#002112',
+        'expense': '#BA1A1A',
+        'on-expense': '#FFFFFF',
+        'expense-container': '#FFEDEA',
+        'on-expense-container': '#410002',
+        'warning': '#994703',
+        'on-warning': '#FFFFFF',
+        'warning-container': '#FFEDE5',
+        'on-warning-container': '#321200',
+        'light-primary': '#14422D',
+        'light-on-primary': '#FFFFFF',
+        'light-primary-container': '#2D5A43',
+        'light-on-primary-container': '#FFFFFF',
+        'light-secondary': '#994703',
+        'light-on-secondary': '#FFFFFF',
+        'light-secondary-container': '#FFDBC9',
+        'light-on-secondary-container': '#321200',
+        'light-tertiary': '#5B2D2F',
+        'light-on-tertiary': '#FFFFFF',
+        'light-tertiary-container': '#FFDADA',
+        'light-on-tertiary-container': '#350F12',
+        'light-error': '#BA1A1A',
+        'light-on-error': '#FFFFFF',
+        'light-error-container': '#FFDAD6',
+        'light-on-error-container': '#410002',
+        'light-background': '#F9FAF6',
+        'light-on-background': '#1A1C1A',
+        'light-surface': '#F9FAF6',
+        'light-surface-dim': '#D9DAD7',
+        'light-surface-bright': '#FFFFFF',
+        'light-surface-container-lowest': '#FFFFFF',
+        'light-surface-container-low': '#F3F4F0',
+        'light-surface-container': '#EDEEEA',
+        'light-surface-container-high': '#E7E9E5',
+        'light-surface-container-highest': '#E2E3DF',
+        'light-on-surface': '#1A1C1A',
+        'light-surface-variant': '#DDE5DD',
+        'light-on-surface-variant': '#414943',
+        'light-outline': '#717973',
+        'light-outline-variant': '#C0C9C1',
+        'light-inverse-surface': '#2E312F',
+        'light-inverse-on-surface': '#F0F1ED',
+        'light-inverse-primary': '#A1D1B4',
+        'dark-primary': '#A1D1B4',
+        'dark-on-primary': '#063824',
+        'dark-primary-container': '#2D5A43',
+        'dark-on-primary-container': '#FFFFFF',
+        'dark-secondary': '#FFB68C',
+        'dark-on-secondary': '#532200',
+        'dark-secondary-container': '#964400',
+        'dark-on-secondary-container': '#FFEDE5',
+        'dark-tertiary': '#FAB5B6',
+        'dark-on-tertiary': '#4F2325',
+        'dark-tertiary-container': '#764345',
+        'dark-on-tertiary-container': '#FFDADA',
+        'dark-error': '#FFB4AB',
+        'dark-on-error': '#690005',
+        'dark-error-container': '#93000A',
+        'dark-on-error-container': '#FFDAD6',
+        'dark-background': '#111412',
+        'dark-on-background': '#E2E3DF',
+        'dark-surface': '#111412',
+        'dark-surface-dim': '#111412',
+        'dark-surface-bright': '#373A37',
+        'dark-surface-container-lowest': '#0C0F0D',
+        'dark-surface-container-low': '#1A1C1A',
+        'dark-surface-container': '#1E201E',
+        'dark-surface-container-high': '#282B28',
+        'dark-surface-container-highest': '#333533',
+        'dark-on-surface': '#E2E3DF',
+        'dark-surface-variant': '#414943',
+        'dark-on-surface-variant': '#C0C9C1',
+        'dark-outline': '#8B938C',
+        'dark-outline-variant': '#414943',
+        'dark-inverse-surface': '#E2E3DF',
+        'dark-inverse-on-surface': '#2E312F',
+        'dark-inverse-primary': '#3A674F',
+      },
+      borderRadius: {
+        'sm': '4px',
+        'DEFAULT': '6px',
+        'md': '8px',
+        'lg': '12px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section': '32px',
+        'page-margin': '24px',
+      },
+      fontFamily: {
+        'display': ['"DM Sans"', 'sans-serif'],
+        'headline': ['"DM Sans"', 'sans-serif'],
+        'title': ['"DM Sans"', 'sans-serif'],
+        'body': ['"Commissioner"', 'sans-serif'],
+        'label': ['"Commissioner"', 'sans-serif'],
+        'mono': ['"DM Mono"', 'monospace'],
+      },
+      fontSize: {
+        'display-md': ['36px', { lineHeight: '42px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'display-md-mobile': ['28px', { lineHeight: '34px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-lg': ['24px', { lineHeight: '30px', letterSpacing: '-0.2px', fontWeight: '700' }],
+        'headline-md': ['20px', { lineHeight: '26px', letterSpacing: '-0.1px', fontWeight: '600' }],
+        'title-md': ['16px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-lg': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['13px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0.1px', fontWeight: '600' }],
+        'label-md': ['12px', { lineHeight: '16px', letterSpacing: '0.2px', fontWeight: '600' }],
+        'mono-sm': ['12px', { lineHeight: '16px', letterSpacing: '0px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '120ms',
+        'surface-enter': '200ms',
+        'surface-exit': '150ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&amp;family=Commissioner:wght@400;500;600;700&amp;family=DM+Mono:wght@400;500&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>.material-symbols-outlined { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; }</style>
+</head>
+<body class="bg-light-surface text-light-on-surface font-body">
+  <div class="min-h-screen bg-light-surface text-light-on-surface flex flex-col pb-24">
+    <!-- Cabeçalho Mobile (Shell Compartilhado) -->
+    <header class="sticky top-0 z-20 bg-light-surface-container-lowest border-b border-light-outline-variant px-4 py-3 flex items-center justify-between">
+      <div class="flex items-center gap-2.5">
+        <span class="inline-flex items-center justify-center w-8 h-8 rounded bg-light-primary text-light-on-primary shrink-0">
+          <span class="material-symbols-outlined text-[18px]" aria-hidden="true">account_balance_wallet</span>
+        </span>
+        <span class="font-headline text-title-md text-light-on-surface" data-design-text-token="title-md">Finanças Pessoais</span>
+      </div>
+      <span class="px-2.5 py-0.5 rounded-full bg-light-surface-container text-light-on-surface-variant font-label text-label-md" data-design-text-token="label-md">Demo</span>
+    </header>
+
+    <main class="flex-1 px-4 py-5 flex flex-col gap-4">
+      <div class="flex items-center justify-between gap-2">
+        <h1 class="font-headline text-headline-lg text-light-on-surface" data-design-text-token="headline-lg">Movimentações</h1>
+        <button id="openCreateBtn" type="button" class="inline-flex items-center gap-1.5 px-3 py-2 rounded bg-light-primary text-light-on-primary font-label text-label-lg cursor-pointer">
+          <span class="material-symbols-outlined text-[18px]" aria-hidden="true">add</span>
+          <span data-design-text-token="label-lg">Nova</span>
+        </button>
+      </div>
+
+      <!-- Filtros Mobile -->
+      <section aria-label="Filtros" class="bg-light-surface-container-lowest border border-light-outline-variant rounded-md p-3.5 grid grid-cols-2 gap-2.5">
+        <select id="filterType" aria-label="Filtrar por tipo" class="w-full rounded border border-light-outline-variant bg-light-surface-container-lowest px-2.5 py-2 text-body-sm text-light-on-surface">
+          <option value="all">Todos os tipos</option>
+          <option value="receita">Receitas</option>
+          <option value="despesa">Despesas</option>
+        </select>
+        <select id="filterCategory" aria-label="Filtrar por categoria" class="w-full rounded border border-light-outline-variant bg-light-surface-container-lowest px-2.5 py-2 text-body-sm text-light-on-surface">
+          <option value="all">Todas categorias</option>
+          <option value="Mercado">Mercado</option>
+          <option value="Alimentação">Alimentação</option>
+          <option value="Transporte">Transporte</option>
+          <option value="Moradia">Moradia</option>
+          <option value="Saúde">Saúde</option>
+          <option value="Lazer">Lazer</option>
+          <option value="Salário">Salário</option>
+        </select>
+        <select id="filterPeriod" aria-label="Filtrar por período" class="col-span-2 w-full rounded border border-light-outline-variant bg-light-surface-container-lowest px-2.5 py-2 text-body-sm text-light-on-surface">
+          <option value="2026-12">Dezembro 2026</option>
+          <option value="2027-01">Janeiro 2027 (Sem registros)</option>
+        </select>
+      </section>
+
+      <!-- Lista -->
+      <section class="bg-light-surface-container-lowest border border-light-outline-variant rounded-md overflow-hidden">
+        <ul id="transactionsList" class="divide-y divide-light-outline-variant"></ul>
+        <div id="emptyState" class="hidden px-4 py-10 text-center flex flex-col items-center gap-2.5">
+          <span class="inline-flex items-center justify-center w-11 h-11 rounded-full bg-light-surface-container text-light-on-surface-variant">
+            <span class="material-symbols-outlined text-[22px]" aria-hidden="true">filter_list_off</span>
+          </span>
+          <h2 class="font-headline text-title-md text-light-on-surface" data-design-text-token="title-md">Nenhuma movimentação</h2>
+          <p class="font-body text-body-sm text-light-on-surface-variant text-pretty" data-design-text-token="body-sm">Ajuste os filtros ou registre uma nova receita ou despesa.</p>
+          <button id="clearFiltersBtn" type="button" class="mt-1 px-4 py-2 rounded border border-light-outline-variant bg-light-surface-container-lowest text-light-on-surface font-label text-label-lg cursor-pointer">
+            <span data-design-text-token="label-lg">Limpar filtros</span>
+          </button>
+        </div>
+      </section>
+    </main>
+
+    <!-- Navegação Inferior Mobile (Shell Compartilhado) -->
+    <nav aria-label="Navegação principal" class="fixed bottom-0 inset-x-0 z-30 bg-light-surface-container-lowest border-t border-light-outline-variant grid grid-cols-4 px-1 py-2">
+      <a href="../visao-geral-mobile/VisaoGeralMobile.html" class="flex flex-col items-center justify-center gap-0.5 py-1 rounded text-light-on-surface-variant font-label text-label-md">
+        <span class="material-symbols-outlined text-[20px]" aria-hidden="true">dashboard</span>
+        <span data-design-text-token="label-md">Visão geral</span>
+      </a>
+      <a href="../movimentacoes-mobile/MovimentacoesMobile.html" aria-current="page" class="flex flex-col items-center justify-center gap-0.5 py-1 rounded text-light-primary font-label text-label-md">
+        <span class="material-symbols-outlined text-[20px]" aria-hidden="true">receipt_long</span>
+        <span data-design-text-token="label-md">Movimentações</span>
+      </a>
+      <a href="../cartoes-mobile/CartoesMobile.html" class="flex flex-col items-center justify-center gap-0.5 py-1 rounded text-light-on-surface-variant font-label text-label-md">
+        <span class="material-symbols-outlined text-[20px]" aria-hidden="true">credit_card</span>
+        <span data-design-text-token="label-md">Cartões</span>
+      </a>
+      <a href="../categorias-mobile/CategoriasMobile.html" class="flex flex-col items-center justify-center gap-0.5 py-1 rounded text-light-on-surface-variant font-label text-label-md">
+        <span class="material-symbols-outlined text-[20px]" aria-hidden="true">category</span>
+        <span data-design-text-token="label-md">Categorias</span>
+      </a>
+    </nav>
+  </div>
+
+  <!-- Modal Formulário -->
+  <dialog id="formDialog" class="rounded-lg border border-light-outline-variant bg-light-surface-container-lowest text-light-on-surface p-0 w-[calc(100%-32px)] max-w-md backdrop:bg-light-on-surface/40">
+    <form id="txForm" method="dialog">
+      <header class="flex items-center justify-between px-5 py-3.5 border-b border-light-outline-variant">
+        <h2 id="formDialogTitle" class="font-headline text-headline-md text-light-on-surface" data-design-text-token="headline-md">Nova movimentação</h2>
+        <button id="closeFormBtn" type="button" aria-label="Fechar janela" class="w-8 h-8 rounded text-light-on-surface-variant cursor-pointer">
+          <span class="material-symbols-outlined text-[20px]" aria-hidden="true">close</span>
+        </button>
+      </header>
+      <div class="px-5 py-4 flex flex-col gap-3">
+        <div class="grid grid-cols-2 gap-2.5">
+          <label class="flex items-center justify-center gap-1.5 px-3 py-2 rounded border border-light-outline-variant cursor-pointer has-[:checked]:border-light-primary has-[:checked]:bg-income-container has-[:checked]:text-on-income-container">
+            <input type="radio" name="txType" value="receita" class="sr-only">
+            <span class="material-symbols-outlined text-[18px]" aria-hidden="true">arrow_upward</span>
+            <span class="font-label text-label-lg" data-design-text-token="label-lg">Receita</span>
+          </label>
+          <label class="flex items-center justify-center gap-1.5 px-3 py-2 rounded border border-light-outline-variant cursor-pointer has-[:checked]:border-light-error has-[:checked]:bg-expense-container has-[:checked]:text-on-expense-container">
+            <input type="radio" name="txType" value="despesa" checked class="sr-only">
+            <span class="material-symbols-outlined text-[18px]" aria-hidden="true">arrow_downward</span>
+            <span class="font-label text-label-lg" data-design-text-token="label-lg">Despesa</span>
+          </label>
+        </div>
+        <label class="flex flex-col gap-1">
+          <span class="font-label text-label-md text-light-on-surface" data-design-text-token="label-md">Descrição</span>
+          <input id="txDesc" type="text" required placeholder="Ex.: Supermercado" class="w-full rounded border border-light-outline-variant bg-light-surface-container-lowest px-3 py-2 text-body-md text-light-on-surface">
+        </label>
+        <div class="grid grid-cols-2 gap-2.5">
+          <label class="flex flex-col gap-1">
+            <span class="font-label text-label-md text-light-on-surface" data-design-text-token="label-md">Valor (R$)</span>
+            <input id="txValue" type="text" inputmode="decimal" required placeholder="0,00" class="w-full rounded border border-light-outline-variant bg-light-surface-container-lowest px-3 py-2 text-body-md text-light-on-surface tabular-nums">
+          </label>
+          <label class="flex flex-col gap-1">
+            <span class="font-label text-label-md text-light-on-surface" data-design-text-token="label-md">Data</span>
+            <input id="txDate" type="date" value="2026-12-16" required class="w-full rounded border border-light-outline-variant bg-light-surface-container-lowest px-3 py-2 text-body-md text-light-on-surface">
+          </label>
+        </div>
+        <label class="flex flex-col gap-1">
+          <span class="font-label text-label-md text-light-on-surface" data-design-text-token="label-md">Categoria</span>
+          <select id="txCategory" class="w-full rounded border border-light-outline-variant bg-light-surface-container-lowest px-3 py-2 text-body-md text-light-on-surface">
+            <option value="Mercado">Mercado</option>
+            <option value="Alimentação">Alimentação</option>
+            <option value="Transporte">Transporte</option>
+            <option value="Moradia">Moradia</option>
+            <option value="Saúde">Saúde</option>
+            <option value="Lazer">Lazer</option>
+            <option value="Salário">Salário</option>
+          </select>
+        </label>
+      </div>
+      <footer class="px-5 py-3.5 bg-light-surface-container-low border-t border-light-outline-variant flex items-center justify-end gap-2.5">
+        <button id="cancelFormBtn" type="button" class="px-4 py-2 rounded border border-light-outline-variant bg-light-surface-container-lowest text-light-on-surface font-label text-label-lg cursor-pointer">
+          <span data-design-text-token="label-lg">Cancelar</span>
+        </button>
+        <button type="submit" class="px-4 py-2 rounded bg-light-primary text-light-on-primary font-label text-label-lg cursor-pointer">
+          <span data-design-text-token="label-lg">Salvar</span>
+        </button>
+      </footer>
+    </form>
+  </dialog>
+
+  <!-- Diálogo de Confirmação -->
+  <dialog id="deleteDialog" role="alertdialog" class="rounded-lg border border-light-outline-variant bg-light-surface-container-lowest text-light-on-surface p-5 w-[calc(100%-32px)] max-w-sm backdrop:bg-light-on-surface/40">
+    <h2 class="font-headline text-headline-md text-light-on-surface mb-2" data-design-text-token="headline-md">Excluir movimentação?</h2>
+    <p class="font-body text-body-md text-light-on-surface-variant mb-5" data-design-text-token="body-md">
+      Remover &#34;<span id="deleteTargetName"></span>&#34; permanentemente?
+    </p>
+    <footer class="flex items-center justify-end gap-2.5">
+      <button id="cancelDeleteBtn" type="button" class="px-3.5 py-2 rounded border border-light-outline-variant bg-light-surface-container-lowest text-light-on-surface font-label text-label-lg cursor-pointer">
+        <span data-design-text-token="label-lg">Manter</span>
+      </button>
+      <button id="confirmDeleteBtn" type="button" class="px-3.5 py-2 rounded bg-light-error text-light-on-error font-label text-label-lg cursor-pointer">
+        <span data-design-text-token="label-lg">Excluir</span>
+      </button>
+    </footer>
+  </dialog>
+
+  <script>
+    (function () {
+      let transactions = [
+        { id: 1, period: '2026-12', type: 'despesa', desc: 'Feira de orgânicos', category: 'Mercado', date: '2026-12-15', value: 370.00 },
+        { id: 2, period: '2026-12', type: 'despesa', desc: 'Cinema e lanche', category: 'Lazer', date: '2026-12-14', value: 112.00 },
+        { id: 3, period: '2026-12', type: 'despesa', desc: 'Recarga Bilhete Único', category: 'Transporte', date: '2026-12-13', value: 220.00 },
+        { id: 4, period: '2026-12', type: 'despesa', desc: 'Restaurante Sabor da Casa', category: 'Alimentação', date: '2026-12-12', value: 128.00 },
+        { id: 5, period: '2026-12', type: 'receita', desc: 'Projeto de consultoria', category: 'Renda extra', date: '2026-12-11', value: 1050.00 },
+        { id: 6, period: '2026-12', type: 'despesa', desc: 'Farmácia Central', category: 'Saúde', date: '2026-12-10', value: 149.50 },
+        { id: 7, period: '2026-12', type: 'despesa', desc: 'Supermercado Bom Preço', category: 'Mercado', date: '2026-12-08', value: 482.90 },
+        { id: 8, period: '2026-12', type: 'despesa', desc: 'Aluguel e condomínio', category: 'Moradia', date: '2026-12-06', value: 1950.00 },
+        { id: 9, period: '2026-12', type: 'receita', desc: 'Salário mensal', category: 'Salário', date: '2026-12-05', value: 5800.00 }
+      ];
+      let editingId = null;
+      let deletingId = null;
+      const formatBRL = (v) => v.toLocaleString('pt-BR', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+      const formatDateBR = (iso) => { const [, m, d] = iso.split('-'); return `${d}/${m}`; };
+
+      const formDialog = document.getElementById('formDialog');
+      const deleteDialog = document.getElementById('deleteDialog');
+
+      function render() {
+        const period = document.getElementById('filterPeriod').value;
+        const type = document.getElementById('filterType').value;
+        const cat = document.getElementById('filterCategory').value;
+        const filtered = transactions.filter((t) => (t.period === period) && (type === 'all' || t.type === type) && (cat === 'all' || t.category === cat));
+
+        const listEl = document.getElementById('transactionsList');
+        const emptyEl = document.getElementById('emptyState');
+        if (filtered.length === 0) {
+          listEl.innerHTML = '';
+          emptyEl.classList.remove('hidden');
+          return;
+        }
+        emptyEl.classList.add('hidden');
+        listEl.innerHTML = filtered.map((t) => {
+          const isIncome = t.type === 'receita';
+          const badgeClass = isIncome ? 'bg-income-container text-on-income-container' : 'bg-expense-container text-on-expense-container';
+          const amountClass = isIncome ? 'text-income' : 'text-expense';
+          const icon = isIncome ? 'arrow_upward' : 'arrow_downward';
+          const sign = isIncome ? '+' : '-';
+          return `
+            <li class="px-4 py-3.5 flex items-center justify-between gap-2">
+              <div class="flex items-center gap-2.5 min-w-0">
+                <span class="inline-flex items-center justify-center w-8 h-8 rounded shrink-0 ${badgeClass}">
+                  <span class="material-symbols-outlined text-[16px]" aria-hidden="true">${icon}</span>
+                </span>
+                <div class="min-w-0">
+                  <p class="font-title text-title-md text-light-on-surface truncate" data-design-text-token="title-md">${t.desc}</p>
+                  <p class="font-body text-body-sm text-light-on-surface-variant" data-design-text-token="body-sm">${t.category} • ${formatDateBR(t.date)}</p>
+                </div>
+              </div>
+              <div class="flex items-center gap-1 shrink-0">
+                <span class="font-label text-label-lg tabular-nums mr-1 ${amountClass}" data-design-text-token="label-lg">${sign} R$ ${formatBRL(t.value)}</span>
+                <button type="button" data-action="edit" data-id="${t.id}" aria-label="Editar ${t.desc}" class="w-7 h-7 inline-flex items-center justify-center rounded text-light-on-surface-variant cursor-pointer">
+                  <span class="material-symbols-outlined text-[16px]" aria-hidden="true">edit</span>
+                </button>
+                <button type="button" data-action="delete" data-id="${t.id}" aria-label="Excluir ${t.desc}" class="w-7 h-7 inline-flex items-center justify-center rounded text-light-on-surface-variant cursor-pointer">
+                  <span class="material-symbols-outlined text-[16px]" aria-hidden="true">delete</span>
+                </button>
+              </div>
+            </li>
+          `;
+        }).join('');
+      }
+
+      document.getElementById('openCreateBtn').addEventListener('click', () => {
+        editingId = null;
+        document.getElementById('formDialogTitle').textContent = 'Nova movimentação';
+        document.getElementById('txForm').reset();
+        formDialog.showModal();
+      });
+      document.getElementById('closeFormBtn').addEventListener('click', () => formDialog.close());
+      document.getElementById('cancelFormBtn').addEventListener('click', () => formDialog.close());
+
+      document.getElementById('transactionsList').addEventListener('click', (e) => {
+        const btn = e.target.closest('button[data-action]');
+        if (!btn) return;
+        const id = Number(btn.dataset.id);
+        const item = transactions.find((t) => t.id === id);
+        if (!item) return;
+        if (btn.dataset.action === 'edit') {
+          editingId = id;
+          document.getElementById('formDialogTitle').textContent = 'Editar movimentação';
+          document.querySelector(`input[name="txType"][value="${item.type}"]`).checked = true;
+          document.getElementById('txDesc').value = item.desc;
+          document.getElementById('txValue').value = formatBRL(item.value);
+          document.getElementById('txDate').value = item.date;
+          document.getElementById('txCategory').value = item.category;
+          formDialog.showModal();
+        } else {
+          deletingId = id;
+          document.getElementById('deleteTargetName').textContent = item.desc;
+          deleteDialog.showModal();
+        }
+      });
+
+      document.getElementById('cancelDeleteBtn').addEventListener('click', () => deleteDialog.close());
+      document.getElementById('confirmDeleteBtn').addEventListener('click', () => {
+        transactions = transactions.filter((t) => t.id !== deletingId);
+        deleteDialog.close();
+        render();
+      });
+
+      document.getElementById('txForm').addEventListener('submit', (e) => {
+        e.preventDefault();
+        const type = document.querySelector('input[name="txType"]:checked').value;
+        const desc = document.getElementById('txDesc').value.trim();
+        const rawVal = document.getElementById('txValue').value.replace(/\./g, '').replace(',', '.');
+        const value = parseFloat(rawVal);
+        const date = document.getElementById('txDate').value;
+        const category = document.getElementById('txCategory').value;
+        if (!desc || isNaN(value) || value <= 0) return;
+        if (editingId) {
+          transactions = transactions.map((t) => t.id === editingId ? { ...t, type, desc, value, date, period: date.slice(0, 7), category } : t);
+        } else {
+          transactions.unshift({ id: Date.now(), period: date.slice(0, 7), type, desc, value, date, category });
+        }
+        formDialog.close();
+        render();
+      });
+
+      ['filterPeriod', 'filterType', 'filterCategory'].forEach((id) => document.getElementById(id).addEventListener('change', render));
+      document.getElementById('clearFiltersBtn').addEventListener('click', () => {
+        document.getElementById('filterPeriod').value = '2026-12';
+        document.getElementById('filterType').value = 'all';
+        document.getElementById('filterCategory').value = 'all';
+        render();
+      });
+
+      render();
+    })();
+  </script>
+
+
+</body></html>
