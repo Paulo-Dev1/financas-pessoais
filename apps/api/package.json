@@ -8,11 +8,14 @@
     "build": "tsc -p tsconfig.json",
     "start": "node dist/server.js",
     "typecheck": "tsc --noEmit -p tsconfig.json",
+    "test": "node --import tsx ./node_modules/mocha/bin/mocha.js \"test/**/*.test.ts\"",
     "db:generate": "drizzle-kit generate",
     "db:migrate": "tsx src/db/migrate.ts",
+    "db:seed:categories": "tsx src/db/seed-categories.ts",
     "db:studio": "drizzle-kit studio"
   },
   "dependencies": {
+    "@fastify/cookie": "^11.1.5",
     "@fastify/cors": "^11.4.3",
     "@fastify/swagger": "^9.9.5",
     "@scalar/fastify-api-reference": "^1.86.2",
@@ -25,8 +28,11 @@
     "zod": "^4.6.7"
   },
   "devDependencies": {
+    "@testcontainers/postgresql": "^12.2.3",
     "@types/node": "^26.6.11",
+    "chai": "^6.3.0",
     "drizzle-kit": "^0.31.11",
+    "mocha": "^12.0.0",
     "tsx": "^4.23.15",
     "typescript": "^7.0.2"
   }

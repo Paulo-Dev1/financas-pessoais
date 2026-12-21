@@ -15,6 +15,41 @@
       "when": 1796422776924,
       "tag": "0001_slimy_supreme_intelligence",
       "breakpoints": true
+    },
+    {
+      "idx": 2,
+      "version": "7",
+      "when": 1796816682085,
+      "tag": "0002_lean_wendigo",
+      "breakpoints": true
+    },
+    {
+      "idx": 3,
+      "version": "7",
+      "when": 1797459241615,
+      "tag": "0003_mushy_human_fly",
+      "breakpoints": true
+    },
+    {
+      "idx": 4,
+      "version": "7",
+      "when": 1797897600000,
+      "tag": "0004_calm_river_migration",
+      "breakpoints": true
+    },
+    {
+      "idx": 5,
+      "version": "7",
+      "when": 1797882638151,
+      "tag": "0005_fair_donald_blake",
+      "breakpoints": true
+    },
+    {
+      "idx": 6,
+      "version": "7",
+      "when": 1797883296920,
+      "tag": "0006_workable_starbolt",
+      "breakpoints": true
     }
   ]
 }

@@ -12,6 +12,16 @@ Ajudar pessoas a registrar e entender o dinheiro que entra e sai, sem conectar �
 - Não calcular juros, recomendar investimentos ou oferecer funcionalidades financeiras avançadas.
 - Cada usuário só pode acessar os próprios dados.
 
+## Usuários e login
+
+- O cadastro de cada conta solicita nome, e-mail, senha e confirmação de senha; o e-mail é único.
+- A confirmação de senha deve ser igual à senha e serve apenas para validar o formulário, sem ser enviada ou armazenada.
+- O usuário precisa estar autenticado para acessar receitas, despesas, categorias e demais dados pessoais.
+- O usuário pode entrar e sair da conta.
+- O sistema deve informar credenciais inválidas sem revelar se o e-mail existe.
+- Senhas nunca são armazenadas ou exibidas em texto aberto.
+- A sessão do usuário pode ser encerrada e deve deixar de autorizar novas requisições.
+
 ## Movimentações
 
 - Uma movimentação é uma entrada ou uma despesa.
@@ -35,11 +45,19 @@ Ajudar pessoas a registrar e entender o dinheiro que entra e sai, sem conectar �
 - A primeira versão deve mostrar valores e status da fatura sem calcular juros ou encargos.
 - Parcelamento pode ser incluído depois do fluxo básico de compras e faturas.
 
+### Regra de fechamento da primeira versão
+
+- A compra feita no próprio dia de fechamento entra na fatura que fecha nesse dia.
+- Compras feitas depois do dia de fechamento entram na fatura seguinte.
+- O vencimento é apresentado conforme o dia configurado no cartão, ajustado ao último dia quando o mês não tiver esse dia.
+- O pagamento é apenas uma marcação manual; não existe cobrança, juros ou encargos calculados.
+
 ## Privacidade e segurança
 
 - O produto não solicita credenciais bancárias nem se conecta a instituições financeiras.
 - Toda leitura ou alteração de dados deve verificar a identidade e a autorização do usuário.
 - Senhas e segredos não devem ser armazenados em texto aberto nem enviados ao repositório.
+- Dados de um usuário nunca podem aparecer nas consultas de outro usuário.
 
 ## Fora do escopo inicial
 
